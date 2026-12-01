@@ -43,8 +43,9 @@ Projects section. **Adding a content image** means dropping the file in
 
 ## Known gaps
 
-- The LinkedIn line in the artwork has no URL after it, matching the Canva
-  design. Add one to the `workwith__cta` block when it exists.
+- The LinkedIn label baked into `images/contact-card.jpg` still shows no URL
+  after it, because that text is part of the Canva artwork. The live LinkedIn
+  link sits in the `workwith__cta` buttons and the contact list instead.
 - Images were recovered from the Canva render, so they are screen resolution
   rather than original camera files. Replacing any of them with the original
   photo is a straight file swap in `images/`.
