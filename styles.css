@@ -1,0 +1,523 @@
+/* =========================================================
+   Sofia Rodriguez — Marketing Portfolio
+   Palette and textures sampled from the original Canva design.
+   ========================================================= */
+
+:root{
+  --cream:        #F6EDCC;
+  --cream-soft:   #FBF6E6;
+  --brown:        #513D2B;   /* about section ground */
+  --brown-stripe: #423430;   /* skills section ground */
+  --brown-ink:    #412F17;   /* script + body ink on cream */
+  --blue-card:    #A7BBD3;
+  --gold:         #EFE4C6;   /* hero + heading cream-gold */
+
+  --display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --script:  'Pinyon Script', 'Snell Roundhand', cursive;
+  --serif:   'Cormorant Garamond', Georgia, serif;
+  --sans:    'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  --page: 1180px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--brown-ink);
+  font-family:var(--serif);
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; height:auto; display:block; }
+
+a{ color:inherit; }
+
+ul,ol,dl,dd{ margin:0; padding:0; }
+li{ list-style:none; }
+
+h1,h2,h3{ margin:0; font-weight:400; }
+
+.script-heading{
+  font-family:var(--script);
+  font-weight:400;
+  line-height:1;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative;
+  min-height:min(92vh, 760px);
+  display:grid;
+  place-items:center;
+  padding:12vh 5vw;
+  text-align:center;
+  background:
+    linear-gradient(rgba(20,40,60,.10), rgba(20,40,60,.10)),
+    url("images/hero-water.jpg") center/cover no-repeat;
+  background-color:#9CAEC1;
+}
+
+.hero__name{
+  font-family:var(--display);
+  font-size:clamp(2.3rem, 8.2vw, 6.6rem);
+  line-height:.95;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--gold);
+  text-shadow:0 2px 18px rgba(30,50,70,.35);
+}
+
+.hero__script{
+  font-family:var(--script);
+  font-size:clamp(2rem, 7vw, 5.4rem);
+  line-height:.9;
+  margin:-.12em 0 0;
+  color:var(--gold);
+  text-shadow:0 2px 18px rgba(30,50,70,.35);
+}
+
+.hero__place{
+  font-family:var(--display);
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:clamp(.8rem, 1.7vw, 1.15rem);
+  color:var(--gold);
+  margin:clamp(2.5rem, 9vh, 7rem) 0 0;
+  text-shadow:0 2px 14px rgba(30,50,70,.45);
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about{
+  background:var(--brown) url("images/tex-brown.jpg") center top repeat;
+  color:var(--cream-soft);
+  padding:clamp(2.5rem, 6vw, 5rem) 5vw;
+}
+
+.about__inner{
+  max-width:var(--page);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(1rem, 3vw, 2.5rem);
+  align-items:center;
+}
+
+.about__portrait img{
+  width:100%;
+  mix-blend-mode:normal;
+}
+
+.about__title{
+  font-family:var(--display);
+  text-transform:uppercase;
+  font-size:clamp(2.2rem, 6vw, 4.6rem);
+  line-height:.95;
+  letter-spacing:.01em;
+  text-align:center;
+  color:#FFFBF0;
+}
+
+.about__script{
+  font-family:var(--script);
+  font-size:clamp(1.8rem, 4.6vw, 3.4rem);
+  line-height:.85;
+  margin:-.28em 0 .7em;
+  text-align:center;
+  color:#FFFBF0;
+}
+
+.about__copy p:not(.about__script){
+  margin:0 0 1em;
+  text-align:center;
+  font-size:clamp(1rem, 1.45vw, 1.28rem);
+  line-height:1.55;
+  color:#F4EADA;
+}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+.projects{
+  background:var(--cream);
+  padding:clamp(2rem, 5vw, 4rem) 5vw clamp(3rem, 6vw, 5rem);
+  overflow:hidden;
+}
+
+.projects__heading{
+  font-size:clamp(3.4rem, 13vw, 9rem);
+  text-align:center;
+  color:var(--brown-ink);
+  margin:0 0 -.18em;
+}
+
+.projects__wire{
+  display:block;
+  width:100%;
+  max-width:var(--page);
+  margin:0 auto;
+  height:clamp(28px, 4vw, 56px);
+}
+
+.projects__row{
+  max-width:var(--page);
+  margin:-1.4rem auto 0;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:clamp(.8rem, 2.5vw, 2rem);
+  align-items:start;
+}
+
+.project{ text-align:center; }
+
+.project__shot{
+  width:100%;
+  max-width:300px;
+  margin:0 auto;
+  filter:drop-shadow(0 10px 16px rgba(60,45,25,.18));
+}
+
+/* alternating hang heights, like the original string of polaroids */
+.project:nth-child(1) .project__shot{ transform:rotate(-2.2deg); }
+.project--mid .project__shot{ margin-top:clamp(.6rem,2vw,1.8rem); transform:rotate(1.6deg); }
+.project:nth-child(3) .project__shot{ transform:rotate(-1.2deg); }
+
+.project__caption{
+  font-family:var(--serif);
+  font-variant-caps:small-caps;
+  font-weight:600;
+  letter-spacing:.045em;
+  font-size:clamp(.92rem, 1.35vw, 1.12rem);
+  line-height:1.25;
+  color:var(--brown-ink);
+  background:var(--cream-soft);
+  border-radius:50%;
+  width:min(210px, 68%);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  padding:1rem;
+  margin:-2.2rem auto 0;
+  position:relative;
+  z-index:2;
+  box-shadow:0 6px 14px rgba(60,45,25,.10);
+}
+
+/* =========================================================
+   SKILLS & TOOLS
+   ========================================================= */
+.skills{
+  position:relative;
+  background:var(--brown-stripe) url("images/tex-brown-stripe.jpg") center top/auto 100% repeat-x;
+  color:var(--cream-soft);
+  padding:clamp(3.4rem, 7vw, 6rem) 5vw;
+}
+
+.skills::before,
+.skills::after{
+  content:"";
+  position:absolute;
+  left:0; right:0;
+  height:clamp(22px, 3.2vw, 44px);
+  background:url("images/lace-border.jpg") top center/auto 100% repeat-x;
+  pointer-events:none;
+}
+.skills::before{ top:0; }
+.skills::after{ bottom:0; transform:scaleY(-1); }
+
+.skills__inner{
+  max-width:var(--page);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);
+  gap:clamp(1rem, 3vw, 3rem);
+  align-items:center;
+}
+
+.skills__copy{ position:relative; }
+
+.skills__script{
+  font-size:clamp(3rem, 9vw, 6.4rem);
+  color:var(--gold);
+  margin:0 0 -.3em;
+}
+
+.skills__tools{
+  font-family:var(--display);
+  text-transform:uppercase;
+  font-size:clamp(2.2rem, 6.5vw, 4.8rem);
+  line-height:1;
+  letter-spacing:.01em;
+  color:var(--gold);
+  margin:0 0 .35em;
+  padding-left:clamp(2rem, 14vw, 10rem);
+}
+
+.skills__list{
+  font-family:var(--sans);
+  font-size:clamp(.98rem, 1.5vw, 1.25rem);
+  line-height:1.95;
+  color:#F2E8DA;
+}
+.skills__list li{ list-style:disc; margin-left:1.35em; }
+
+.skills__mirror img{ width:100%; }
+
+/* =========================================================
+   SOCIAL MEDIA MARKETING + MORE CONTENT
+   ========================================================= */
+.smm,
+.esth{
+  background:var(--cream-soft) url("images/tex-blue-stripe.jpg") center top repeat;
+  padding:clamp(2.5rem, 6vw, 4.5rem) 5vw;
+}
+
+.smm__head{ max-width:var(--page); margin:0 auto; }
+
+.smm__title{
+  font-family:var(--display);
+  font-weight:600;
+  text-transform:uppercase;
+  font-size:clamp(2rem, 6.4vw, 4.6rem);
+  line-height:.95;
+  letter-spacing:.005em;
+  color:var(--brown-ink);
+}
+
+.smm__script{
+  font-size:clamp(2.4rem, 7.5vw, 5.6rem);
+  color:var(--brown-ink);
+  margin:-.34em 0 0;
+  padding-left:clamp(.5rem, 4vw, 3rem);
+}
+
+.smm__inner,
+.esth__inner{
+  max-width:var(--page);
+  margin:clamp(1.2rem, 3vw, 2.4rem) auto 0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.2rem, 3vw, 2.6rem);
+  align-items:center;
+}
+
+.phones{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:clamp(.5rem, 1.6vw, 1.2rem);
+  align-items:center;
+}
+.phones img{
+  width:100%;
+  filter:drop-shadow(0 12px 18px rgba(50,45,40,.26));
+}
+
+.card{
+  background:var(--blue-card);
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:clamp(14px, 1.6vw, 22px);
+  padding:clamp(1.2rem, 2.6vw, 2.2rem);
+  font-family:var(--sans);
+  text-align:center;
+  color:#33281F;
+  box-shadow:0 10px 22px rgba(60,55,45,.12);
+}
+
+.card h3{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:clamp(1.15rem, 2.1vw, 1.75rem);
+  line-height:1.2;
+  margin:0 0 .6em;
+}
+
+.card p{
+  margin:0;
+  font-size:clamp(.95rem, 1.35vw, 1.12rem);
+  line-height:1.5;
+  font-weight:400;
+}
+
+.morecontent{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(2rem, 6vw, 4.4rem);
+  text-align:center;
+  color:var(--brown-ink);
+  margin:clamp(2rem, 5vw, 3.6rem) 0 clamp(1rem, 2.5vw, 2rem);
+  line-height:1;
+}
+.morecontent .script-heading{
+  display:block;
+  font-size:clamp(2.4rem, 7vw, 5.2rem);
+  margin-top:-.28em;
+}
+
+/* staggered collage, mirroring the original: images stay near their natural size */
+.grid{
+  max-width:1120px;
+  margin:0 auto;
+  column-gap:clamp(.5rem, 1.2vw, .9rem);
+}
+.grid--otf{  columns:5; }
+.grid--esth{ columns:4; }
+
+.grid li{
+  break-inside:avoid;
+  margin:0 0 clamp(.5rem, 1.2vw, .9rem);
+}
+
+.grid img{
+  width:100%;
+  border-radius:3px;
+  box-shadow:0 8px 16px rgba(60,55,45,.14);
+}
+
+/* =========================================================
+   VOLUNTEER / ESTHETICIAN
+   ========================================================= */
+.esth{ padding-top:clamp(2rem, 5vw, 3.5rem); }
+.esth .grid{ margin-top:clamp(1.4rem, 3.5vw, 2.6rem); }
+.card--left{ text-align:center; }
+
+/* =========================================================
+   WORK WITH ME
+   ========================================================= */
+.workwith{
+  background:var(--cream);
+  padding:clamp(2.5rem, 6vw, 5rem) 5vw;
+}
+
+.workwith__card{
+  max-width:960px;
+  margin:0 auto;
+  text-align:center;
+}
+.workwith__card img{ width:100%; }
+
+.workwith__cta{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:clamp(.6rem, 2vw, 1.4rem);
+  margin-top:clamp(1rem, 2.5vw, 2rem);
+}
+
+.workwith__cta a{
+  font-family:var(--display);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:clamp(.72rem, 1.1vw, .9rem);
+  text-decoration:none;
+  color:var(--brown-ink);
+  border:1px solid rgba(65,47,23,.45);
+  border-radius:999px;
+  padding:.65em 1.5em;
+  transition:background-color .18s ease, color .18s ease;
+}
+.workwith__cta a:hover,
+.workwith__cta a:focus-visible{
+  background:var(--brown-ink);
+  color:var(--cream);
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact{
+  background:var(--cream);
+  padding:clamp(2.5rem, 6vw, 5rem) 5vw clamp(4rem, 9vw, 7rem);
+}
+
+.contact__title{
+  font-family:var(--display);
+  text-transform:uppercase;
+  font-size:clamp(2.6rem, 9.5vw, 7rem);
+  line-height:1;
+  letter-spacing:.01em;
+  color:var(--brown-ink);
+  max-width:var(--page);
+  margin:0 auto clamp(1.5rem, 4vw, 3rem);
+}
+
+.contact__list{
+  max-width:var(--page);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:max-content 1fr;
+  column-gap:clamp(1rem, 6vw, 5rem);
+  row-gap:clamp(.2rem, 1vw, .6rem);
+  align-items:baseline;
+}
+
+.contact__list dt,
+.contact__list dd{
+  font-family:var(--display);
+  text-transform:uppercase;
+  font-size:clamp(1.3rem, 4vw, 3rem);
+  line-height:1.25;
+  color:var(--brown-ink);
+  margin:0;
+  overflow-wrap:anywhere;
+}
+
+.contact__list a{
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+}
+.contact__list a:hover,
+.contact__list a:focus-visible{
+  border-bottom-color:currentColor;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 860px){
+  .about__inner,
+  .skills__inner,
+  .smm__inner,
+  .esth__inner{
+    grid-template-columns:1fr;
+  }
+
+  .about__portrait{ max-width:340px; margin:0 auto; }
+  .skills__mirror{ max-width:260px; margin:0 auto; }
+  .skills__tools{ padding-left:clamp(1rem, 10vw, 5rem); }
+
+  .esth__inner .card--left{ order:1; }
+  .esth__inner .phones{ order:2; }
+
+  .projects__row{ grid-template-columns:1fr; gap:2rem; }
+  .project__shot{ max-width:260px; }
+  .project--mid .project__shot{ margin-top:0; }
+  .project__caption{ width:min(230px, 80%); }
+  .projects__wire{ display:none; }
+
+  .grid--otf{  columns:3; }
+  .grid--esth{ columns:3; }
+
+  .contact__list{ grid-template-columns:1fr; row-gap:0; }
+  .contact__list dd{ margin-bottom:.6em; }
+}
+
+@media (max-width: 460px){
+  body{ font-size:17px; }
+  .grid--otf,
+  .grid--esth{ columns:2; }
+  .phones{ grid-template-columns:repeat(3, 1fr); gap:.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+}
